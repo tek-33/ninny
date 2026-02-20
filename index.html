@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For P'ninny 💖</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #ffd6ec, #ffeaf6, #e0f7ff);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 0;
+        }
+
+        /* กล่องหน้า */
+        .page {
+            width: 90%;
+            max-width: 850px;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
+            text-align: center;
+            margin-bottom: 40px;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Itim', cursive;
+            font-size: 32px;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.9;
+            font-size: 18px;
+            color: #444;
+            white-space: pre-line;
+        }
+
+        /* ปุ่ม */
+        button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff85c1, #ff5fa2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+        }
+
+        /* รูปโพลารอยด์ */
+        .photo-box {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .polaroid {
+            background: #fff0f6;
+            padding: 15px 15px 40px 15px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
+        }
+
+        .polaroid img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 15px;
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-family: 'Itim', cursive;
+            font-size: 20px;
+            color: #ff69b4;
+        }
+
+        /* เอฟเฟกต์ */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* หัวใจลอย */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff8acb;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(0.6);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgm" loop>
+        <source src="uncle ben.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- หน้าแรก -->
+    <div class="page active" id="page1">
+
+        <h1>💖 P'ninny จบเเล้ววว 💖</h1>
+
+        <div class="photo-box">
+            <div class="polaroid">
+                <img src="graduation.jpg" alt="N'tek & P'nin">
+                <div class="caption">💖 N'tek & P'nin 💖</div>
+            </div>
+        </div>
+
+        <p>
+            6ปีผ่านไป คิดว่าไวไหม
+            รักพี่ๆเสมอนะ
+
+            เจอใครไม่ดีก็ปล่อยเขาไป
+            อย่ายึดติดกับอพไรที่ผ่านมา
+            อย่าร้องไห้เสียใจให้กับสิ่งไม่ดี
+
+            คนน่ารัก ๆ ไม่เหมาะกับนํ้าตาเลยสักนิด
+
+            อะไรที่ดีให้เก็บรักษาไว้
+            ใครไม่รักก็ยังมีคนรอบตัวรักอยู่นะ
+
+            อย่ากลัวอนาคตหรือความเสียใจต่าง ๆ
+            จนไม่กล้าเริ่มอะไรใหม่ๆ
+
+            ให้คิดว่าซะสิ่งเหบ่านี้ผ่านไป
+            เเล้วเดี๋ยวพี่ก็จะผ่านมันไปได้
+            เหมือนทุก ๆ ครั้งที่เจอเรื่องยาก ๆ ตลอดมา 🤍
+        </p>
+
+        <button onclick="nextPage(); playMusic();">หน้าต่อไป ➜</button>
+
+    </div>
+
+    <!-- หน้าสอง -->
+    <div class="page" id="page2">
+
+        <h1>🌷 บทใหม่เริ่มแล้ว 🌷</h1>
+
+        <p>
+            บทนักเรียนม.ปลายจบลงแล้ว
+            ต่อจากนี้คือบทของนักศึกษามหาลัยเต็มตัว
+
+            ขอบคุณตัวเองของพี่เองเยอะๆ
+            ที่ผ่านทุกการสอบ ทุกความกดดัน
+
+            ต่อจากนี้พี่พิสูจน์แล้วว่า
+            พี่โตขึ้นทุก ๆ ครั้ง
+
+            จากนี้ไปไม่ต้องสมบูรณ์แบบ
+            แค่กล้าฝัน กล้าล้ม และเเล้วก็กล้าลุกขึ้นใหม่
+
+            อย่ากลัวการเริ่มต้น
+            อย่ากลัวการเปลี่ยนแปลง
+
+            เพราะการเติบโตสอนอะไรบางสิ่งให้เราเสมอ
+
+            ขอให้เส้นทางมหาลัยหรือเส้นทางชีวิต
+            พาไปเจอคนดี ๆ โอกาสดี ๆ
+            มีความสุขกับสิ่งที่เลือกเสมอ.... 💐
+        </p>
+
+        <button onclick="prevPage()">⬅ กลับหน้าแรก</button>
+
+    </div>
+
+    <script>
+        function nextPage() {
+            document.getElementById("page1").classList.remove("active");
+            document.getElementById("page2").classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function prevPage() {
+            document.getElementById("page2").classList.remove("active");
+            document.getElementById("page1").classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function playMusic() {
+            document.getElementById("bgm").play();
+        }
+
+        /* สร้างหัวใจลอย */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        setInterval(createHeart, 900);
+    </script>
+
+</body>
+
+</html>
