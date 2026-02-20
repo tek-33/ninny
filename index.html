@@ -26,7 +26,42 @@
             padding: 40px 0;
         }
 
-        /* กล่องหน้า */
+        /* Splash Screen */
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ffb6d9, #ffe6f3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 999;
+            text-align: center;
+        }
+
+        #startScreen h1 {
+            font-family: 'Itim', cursive;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        #startBtn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            background: white;
+            color: #ff5fa2;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #startBtn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Page */
         .page {
             width: 90%;
             max-width: 850px;
@@ -58,7 +93,6 @@
             white-space: pre-line;
         }
 
-        /* ปุ่ม */
         button {
             margin-top: 25px;
             padding: 12px 30px;
@@ -75,7 +109,6 @@
             transform: scale(1.07);
         }
 
-        /* รูปโพลารอยด์ */
         .photo-box {
             margin: 25px 0;
             display: flex;
@@ -102,7 +135,6 @@
             color: #ff69b4;
         }
 
-        /* เอฟเฟกต์ */
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -115,7 +147,7 @@
             }
         }
 
-        /* หัวใจลอย */
+        /* Floating Hearts */
         .heart {
             position: fixed;
             bottom: -20px;
@@ -145,18 +177,24 @@
 
 <body>
 
+    <!-- เพลง -->
     <audio id="bgm" loop>
         <source src="uncle ben.mp3" type="audio/mpeg">
     </audio>
 
+    <!-- Splash -->
+    <div id="startScreen">
+        <h1>💖 For P'ninny 💖</h1>
+        <button id="startBtn">Next page ✨</button>
+    </div>
+
     <!-- หน้าแรก -->
     <div class="page active" id="page1">
-
-        <h1>💖 P'ninny จบเเล้ววว 💖</h1>
+        <h1>💖 P'ninny 💖</h1>
 
         <div class="photo-box">
             <div class="polaroid">
-                <img src="graduation.jpg" alt="N'tek & P'nin">
+                <img src="ninny.jpg">
                 <div class="caption">💖 N'tek & P'nin 💖</div>
             </div>
         </div>
@@ -164,61 +202,47 @@
         <p>
             6ปีผ่านไป คิดว่าไวไหม
             รักพี่ๆเสมอนะ
-
             เจอใครไม่ดีก็ปล่อยเขาไป
-            อย่ายึดติดกับอพไรที่ผ่านมา
+            อย่ายึดติดกับอะไรที่ผ่านมา
             อย่าร้องไห้เสียใจให้กับสิ่งไม่ดี
-
             คนน่ารัก ๆ ไม่เหมาะกับนํ้าตาเลยสักนิด
-
-            อะไรที่ดีให้เก็บรักษาไว้
-            ใครไม่รักก็ยังมีคนรอบตัวรักอยู่นะ
-
-            อย่ากลัวอนาคตหรือความเสียใจต่าง ๆ
-            จนไม่กล้าเริ่มอะไรใหม่ๆ
-
-            ให้คิดว่าซะสิ่งเหบ่านี้ผ่านไป
+            อะไรที่ดีให้เก็บรักษาไว้ ใครไม่รักก็ยังมีคนรอบตัวรักอยู่นะ
+            อย่ากลัวอนาคตหรือความเสียใจต่าง ๆ จนไม่กล้าเริ่มอะไรใหม่ๆ
+            ให้คิดว่าซะว่าสิ่งเหล่านี้ผ่านมาเเล้วก็จะผ่านไป
             เเล้วเดี๋ยวพี่ก็จะผ่านมันไปได้
-            เหมือนทุก ๆ ครั้งที่เจอเรื่องยาก ๆ ตลอดมา 🤍
+            เหมือนทุก ๆ ครั้งที่เจอเรื่องยาก ๆ 🤍
         </p>
 
-        <button onclick="nextPage(); playMusic();">หน้าต่อไป ➜</button>
-
+        <button onclick="nextPage()">หน้าต่อไป ➜</button>
     </div>
 
     <!-- หน้าสอง -->
     <div class="page" id="page2">
-
         <h1>🌷 บทใหม่เริ่มแล้ว 🌷</h1>
-
         <p>
             บทนักเรียนม.ปลายจบลงแล้ว
             ต่อจากนี้คือบทของนักศึกษามหาลัยเต็มตัว
-
-            ขอบคุณตัวเองของพี่เองเยอะๆ
-            ที่ผ่านทุกการสอบ ทุกความกดดัน
-
-            ต่อจากนี้พี่พิสูจน์แล้วว่า
-            พี่โตขึ้นทุก ๆ ครั้ง
-
-            จากนี้ไปไม่ต้องสมบูรณ์แบบ
-            แค่กล้าฝัน กล้าล้ม และเเล้วก็กล้าลุกขึ้นใหม่
-
-            อย่ากลัวการเริ่มต้น
-            อย่ากลัวการเปลี่ยนแปลง
-
+            ขอบคุณตัวเองของพี่เองเยอะๆ ที่ผ่านทุกการสอบ ทุกความกดดัน
+            ต่อจากนี้พี่พิสูจน์แล้วว่า พี่โตขึ้นทุก ๆ ครั้ง
+            จากนี้ไปไม่ต้องสมบูรณ์แบบ แค่กล้าฝัน กล้าล้ม และเเล้วก็กล้าลุกขึ้นใหม่
+            อย่ากลัวการเริ่มต้น อย่ากลัวการเปลี่ยนแปลง
             เพราะการเติบโตสอนอะไรบางสิ่งให้เราเสมอ
-
-            ขอให้เส้นทางมหาลัยหรือเส้นทางชีวิต
-            พาไปเจอคนดี ๆ โอกาสดี ๆ
+            ขอให้เส้นทางมหาลัยหรือเส้นทางชีวิต พาไปเจอคนดี ๆ โอกาสดี ๆ
             มีความสุขกับสิ่งที่เลือกเสมอ.... 💐
         </p>
-
         <button onclick="prevPage()">⬅ กลับหน้าแรก</button>
-
     </div>
 
     <script>
+        const audio = document.getElementById("bgm");
+        const startScreen = document.getElementById("startScreen");
+
+        document.getElementById("startBtn").addEventListener("click", function () {
+            audio.play();
+            startScreen.style.display = "none";
+        });
+
+        /* เปลี่ยนหน้า */
         function nextPage() {
             document.getElementById("page1").classList.remove("active");
             document.getElementById("page2").classList.add("active");
@@ -231,11 +255,7 @@
             window.scrollTo(0, 0);
         }
 
-        function playMusic() {
-            document.getElementById("bgm").play();
-        }
-
-        /* สร้างหัวใจลอย */
+        /* หัวใจลอย */
         function createHeart() {
             const heart = document.createElement("div");
             heart.classList.add("heart");
@@ -245,7 +265,6 @@
             document.body.appendChild(heart);
             setTimeout(() => { heart.remove(); }, 6000);
         }
-
         setInterval(createHeart, 900);
     </script>
 
